@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de niveles — WildTales</title>
+<link rel="stylesheet" href="level-editor.css">
+</head>
+<body>
+
+<header class="ed-header">
+  <h1>Editor de niveles de WildTales</h1>
+  <p>Crea y ajusta los objetos ocultos de una escena, y exporta un JSON compatible con <code>js/data/levels.js</code>. Funciona sin servidor: puedes abrir este archivo directamente haciendo doble clic.</p>
+</header>
+
+<details class="ed-help" open>
+  <summary>Instrucciones rápidas</summary>
+  <ol>
+    <li><strong>Carga una imagen o SVG</strong> de la escena con el botón «Cargar escena».</li>
+    <li>Con el modo <strong>Añadir área</strong> activo, toca sobre la escena para crear un objeto oculto.</li>
+    <li>Selecciona un objeto en la lista para <strong>arrastrarlo</strong> (mover) o arrastrar su esquina inferior derecha (<strong>redimensionar</strong>).</li>
+    <li>Rellena su nombre, pista, animación, categoría, bonificación de tiempo y radio de revelado en el panel derecho.</li>
+    <li>Ordena la cadena con las flechas ↑ ↓ de la lista: define el orden en que aparecen las pistas.</li>
+    <li>Pulsa <strong>Probar nivel</strong> para jugarlo dentro del propio editor.</li>
+    <li>Cuando esté listo, pulsa <strong>Exportar JSON</strong> y luego <strong>Copiar</strong> para pegarlo en <code>levels.js</code>.</li>
+    <li>Puedes <strong>Importar JSON</strong> de un nivel existente para seguir editándolo (recuerda cargar también su imagen).</li>
+  </ol>
+</details>
+
+<main class="ed-main">
+  <section class="ed-canvas-wrap">
+    <div class="ed-toolbar">
+      <label class="ed-file-btn">
+        Cargar escena
+        <input type="file" id="sceneFileInput" accept="image/*,.svg">
+      </label>
+      <button type="button" id="addModeBtn" class="ed-toggle">Añadir área: OFF</button>
+      <button type="button" id="deleteObjBtn" class="ed-btn ed-btn--danger">Eliminar seleccionado</button>
+      <button type="button" id="testLevelBtn" class="ed-btn">Probar nivel</button>
+      <button type="button" id="resetTestBtn" class="ed-btn" hidden>Reiniciar prueba</button>
+      <button type="button" id="exitTestBtn" class="ed-btn" hidden>Salir de la prueba</button>
+    </div>
+
+    <div class="ed-canvas" id="edCanvas">
+      <div class="ed-canvas__empty" id="edCanvasEmpty">Carga una escena para empezar</div>
+      <img id="edSceneImg" class="ed-scene-img" hidden alt="Escena cargada">
+      <div class="ed-hitboxes" id="edHitboxes"></div>
+      <div class="ed-test-banner" id="edTestBanner" hidden>
+        <span id="edTestClue"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-panel">
+    <h2>Nivel</h2>
+    <label>ID <input type="text" id="levelId" placeholder="forest-awakens"></label>
+    <label>Título <input type="text" id="levelTitle" placeholder="El bosque despierta"></label>
+    <label>Subtítulo <input type="text" id="levelSubtitle" placeholder="Bosque · Claro · Riachuelo"></label>
+    <label>Descripción <textarea id="levelDescription" rows="2"></textarea></label>
+    <div class="ed-row">
+      <label>Dificultad
+        <select id="levelDifficulty">
+          <option value="easy">Fácil (90s)</option>
+          <option value="medium">Media (75s)</option>
+          <option value="hard">Difícil (60s)</option>
+        </select>
+      </label>
+      <label>Tiempo (s) <input type="number" id="levelTime" value="90" min="20" max="300"></label>
+    </div>
+    <label>Ambiente sonoro
+      <select id="levelAmbient">
+        <option value="forest">Bosque</option>
+        <option value="water">Agua</option>
+        <option value="coast">Costa</option>
+      </select>
+    </label>
+    <label>Frase final <input type="text" id="levelFinalMessage" placeholder="Has devuelto la vida al bosque."></label>
+    <label>Dedicatoria (opcional) <input type="text" id="levelDedication" placeholder="Solo para el primer nivel"></label>
+    <label>Ruta de la escena <input type="text" id="levelScenePath" placeholder="assets/scenes/forest.svg"></label>
+
+    <h2>Cadena de objetos</h2>
+    <ol class="ed-object-list" id="edObjectList"></ol>
+
+    <div class="ed-object-form" id="edObjectForm" hidden>
+      <h3>Objeto seleccionado</h3>
+      <label>Nombre <input type="text" id="objName"></label>
+      <label>Identificador <input type="text" id="objId"></label>
+      <label>Pista <textarea id="objClue" rows="2"></textarea></label>
+      <div class="ed-row">
+        <label>Bonificación (s) <input type="number" id="objTimeBonus" value="4" min="0" max="30"></label>
+        <label>Penalización (s) <input type="number" id="objPenalty" value="5" min="0" max="30"></label>
+      </div>
+      <label>Radio de revelado
+        <input type="range" id="objRevealRadius" min="0.08" max="0.45" step="0.01" value="0.18">
+      </label>
+      <label>Animación
+        <select id="objAnimation">
+          <option value="sway">sway</option>
+          <option value="pulse">pulse</option>
+          <option value="bloom">bloom</option>
+          <option value="circle-fly">circle-fly</option>
+          <option value="wing-flutter">wing-flutter</option>
+          <option value="dart">dart</option>
+          <option value="lift-head">lift-head</option>
+          <option value="crawl">crawl</option>
+          <option value="emerge">emerge</option>
+          <option value="swim">swim</option>
+          <option value="glide">glide</option>
+          <option value="fall">fall</option>
+          <option value="leaves-tremble">leaves-tremble</option>
+          <option value="ripple">ripple</option>
+          <option value="wave-roll">wave-roll</option>
+          <option value="fade-trail">fade-trail</option>
+          <option value="drift">drift</option>
+          <option value="wobble">wobble</option>
+        </select>
+      </label>
+      <label>Categoría
+        <input type="text" id="objCategory" placeholder="animal, planta, agua…">
+      </label>
+      <label>ID de animal (colección, opcional) <input type="text" id="objAnimalId"></label>
+    </div>
+
+    <h2>Importar / Exportar</h2>
+    <div class="ed-row">
+      <button type="button" id="exportBtn" class="ed-btn">Exportar JSON</button>
+      <button type="button" id="importBtn" class="ed-btn">Importar JSON</button>
+      <button type="button" id="copyBtn" class="ed-btn">Copiar</button>
+    </div>
+    <textarea id="jsonArea" class="ed-json" rows="14" spellcheck="false" placeholder="El JSON exportado aparecerá aquí. También puedes pegar uno para importarlo."></textarea>
+    <p class="ed-status" id="edStatus"></p>
+  </section>
+</main>
+
+<script src="level-editor.js"></script>
+</body>
+</html>

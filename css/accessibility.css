@@ -1,0 +1,57 @@
+/* accessibility.css — Opciones de accesibilidad activables desde Ajustes.
+   No dependen únicamente del color y respetan prefers-reduced-motion. */
+
+/* Reducir animaciones */
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+  animation-duration: 0.001s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.001s !important;
+}
+body.reduce-motion .finale-camera .game-stage__content { animation: none !important; }
+
+/* Alto contraste */
+body.high-contrast {
+  --ink-900: #000000;
+  --ink-700: #101410;
+  --paper-050: #FFFFFF;
+  --paper-100: #FFFFFF;
+  --paper-200: #E4E4E4;
+  --moss-600: #0B4A2C;
+  --moss-500: #0B4A2C;
+  --amber-500: #B4650A;
+  --amber-300: #B4650A;
+  --berry-500: #8C1230;
+}
+body.high-contrast .hud-clue-card,
+body.high-contrast .icon-btn--glass,
+body.high-contrast .help-btn {
+  background: rgba(0,0,0,0.78);
+  border: 1px solid rgba(255,255,255,0.6);
+}
+body.high-contrast .btn--ghost { border: 2px solid var(--ink-900); }
+
+/* Texto grande */
+body.large-text { font-size: 1.16rem; }
+body.large-text .cover-logo__title { font-size: 2.7rem; }
+body.large-text .hud-clue { font-size: 1.08rem; }
+body.large-text .map-card__title { font-size: 1.2rem; }
+body.large-text .btn { font-size: 1.1rem; }
+
+/* Tamaño táctil mínimo garantizado */
+.icon-btn, .help-btn, .link-btn, .toggle-row input[type="checkbox"] {
+  min-width: 40px;
+  min-height: 28px;
+}
+
+/* Foco visible consistente incluso sobre fondos oscuros */
+.icon-btn--glass:focus-visible,
+.help-btn:focus-visible {
+  outline: 3px solid var(--paper-050);
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: more) {
+  .hud-clue-card { background: rgba(10, 16, 11, 0.72); }
+}

@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500" preserveAspectRatio="xMidYMid meet">
+<defs>
+  <linearGradient id="f-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FDEFC9"/>
+    <stop offset="45%" stop-color="#F4D9A0"/>
+    <stop offset="100%" stop-color="#D9EAC2"/>
+  </linearGradient>
+  <linearGradient id="f-hillFar" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#7FA76E"/>
+    <stop offset="100%" stop-color="#5C8B54"/>
+  </linearGradient>
+  <linearGradient id="f-hillNear" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#437348"/>
+    <stop offset="100%" stop-color="#2F5439"/>
+  </linearGradient>
+  <linearGradient id="f-ground" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#5C9455"/>
+    <stop offset="100%" stop-color="#3C6E43"/>
+  </linearGradient>
+  <linearGradient id="f-water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#8FCBCB"/>
+    <stop offset="100%" stop-color="#4B9E9E"/>
+  </linearGradient>
+  <radialGradient id="f-canopy" cx="40%" cy="30%" r="75%">
+    <stop offset="0%" stop-color="#6FA65C"/>
+    <stop offset="100%" stop-color="#3E7A44"/>
+  </radialGradient>
+  <linearGradient id="f-trunk" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#7A5232"/>
+    <stop offset="100%" stop-color="#5A3A21"/>
+  </linearGradient>
+
+  <!-- Filtro "tinta": desatura y aclara para simular boceto sobre papel -->
+  <filter id="inkFilter" x="-20%" y="-20%" width="140%" height="140%">
+    <feColorMatrix type="saturate" values="0.06"/>
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="0.92" intercept="0.06"/>
+      <feFuncG type="linear" slope="0.90" intercept="0.07"/>
+      <feFuncB type="linear" slope="0.86" intercept="0.09"/>
+    </feComponentTransfer>
+  </filter>
+
+  <mask id="revealMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1500">
+    <rect x="0" y="0" width="1000" height="1500" fill="white"/>
+    <circle id="mask-zorro"        cx="370" cy="1170"  r="0" fill="black"/>
+    <circle id="mask-moras"        cx="200" cy="870"   r="0" fill="black"/>
+    <circle id="mask-abeja"        cx="660" cy="645"   r="0" fill="black"/>
+    <circle id="mask-flores"       cx="640" cy="967.5" r="0" fill="black"/>
+    <circle id="mask-colmena"      cx="775" cy="382.5" r="0" fill="black"/>
+    <circle id="mask-roble"        cx="540" cy="690"   r="0" fill="black"/>
+  </mask>
+</defs>
+
+<g id="colorLayer">
+  <!-- Cielo y colinas -->
+  <rect x="0" y="0" width="1000" height="1500" fill="url(#f-sky)"/>
+  <circle cx="810" cy="190" r="70" fill="#FFF6E0" opacity="0.85"/>
+  <path d="M0 420 Q250 330 500 410 T1000 380 V620 H0 Z" fill="url(#f-hillFar)"/>
+  <path d="M0 560 Q260 470 520 545 T1000 520 V720 H0 Z" fill="url(#f-hillNear)"/>
+
+  <!-- Riachuelo -->
+  <path d="M-20 1180 Q160 1080 260 1180 T520 1220 Q640 1250 700 1360 L700 1500 L-20 1500 Z" fill="url(#f-water)"/>
+  <path d="M-20 1180 Q160 1080 260 1180 T520 1220 Q640 1250 700 1360" fill="none" stroke="#DFF3F3" stroke-width="6" opacity="0.5"/>
+
+  <!-- Suelo del claro -->
+  <path d="M0 700 Q300 640 560 700 Q800 750 1000 690 V1500 H0 Z" fill="url(#f-ground)"/>
+
+  <!-- textura de hierba -->
+  <g opacity="0.5" stroke="#2C5233" stroke-width="4" stroke-linecap="round">
+    <path d="M120 1340 q4 -24 0 -40"/><path d="M160 1360 q4 -22 -4 -38"/>
+    <path d="M760 1300 q4 -24 0 -40"/><path d="M800 1320 q-4 -22 4 -38"/>
+    <path d="M900 1250 q4 -24 0 -40"/><path d="M60 1250 q-4 -22 4 -38"/>
+  </g>
+
+  <!-- ===== EL GRAN ROBLE ===== -->
+  <g id="obj-roble" data-anim="leaves-tremble">
+    <path d="M505 1080 Q490 820 500 620 Q505 560 540 560 Q575 560 580 620 Q590 820 575 1080 Z" fill="url(#f-trunk)"/>
+    <path d="M500 700 Q440 660 460 600" fill="none" stroke="#5A3A21" stroke-width="14" stroke-linecap="round"/>
+    <path d="M580 720 Q650 680 640 610" fill="none" stroke="#5A3A21" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="540" cy="430" rx="235" ry="190" fill="url(#f-canopy)"/>
+    <ellipse cx="420" cy="500" rx="130" ry="110" fill="#5B9A54"/>
+    <ellipse cx="660" cy="490" rx="140" ry="115" fill="#4C8B4A"/>
+    <ellipse cx="545" cy="330" rx="150" ry="120" fill="#7FB66A"/>
+    <ellipse cx="540" cy="450" rx="60" ry="46" fill="#2E4F2C" opacity="0.55"/>
+  </g>
+
+  <!-- ===== MORAS ===== -->
+  <g id="obj-moras" data-anim="sway">
+    <ellipse cx="150" cy="900" rx="95" ry="70" fill="#3F6E3B"/>
+    <ellipse cx="230" cy="880" rx="80" ry="60" fill="#4C8146"/>
+    <ellipse cx="190" cy="840" rx="70" ry="50" fill="#5B934F"/>
+    <g fill="#4A2245">
+      <circle cx="140" cy="870" r="9"/><circle cx="160" cy="885" r="8"/>
+      <circle cx="180" cy="860" r="9"/><circle cx="210" cy="880" r="8"/>
+      <circle cx="230" cy="855" r="9"/><circle cx="200" cy="905" r="8"/>
+      <circle cx="165" cy="915" r="7"/>
+    </g>
+    <g fill="#6B2F63">
+      <circle cx="145" cy="866" r="3"/><circle cx="182" cy="856" r="3"/><circle cx="228" cy="851" r="3"/>
+    </g>
+  </g>
+
+  <!-- ===== FLORES ===== -->
+  <g id="obj-flores" data-anim="bloom">
+    <g transform="translate(600,960)">
+      <g fill="#F3D9E6"><circle cx="0" cy="-16" r="12"/><circle cx="15" cy="-5" r="12"/><circle cx="9" cy="13" r="12"/><circle cx="-9" cy="13" r="12"/><circle cx="-15" cy="-5" r="12"/></g>
+      <circle cx="0" cy="0" r="9" fill="#E8A33D"/>
+    </g>
+    <g transform="translate(660,995) scale(0.85)">
+      <g fill="#FFFFFF"><circle cx="0" cy="-16" r="12"/><circle cx="15" cy="-5" r="12"/><circle cx="9" cy="13" r="12"/><circle cx="-9" cy="13" r="12"/><circle cx="-15" cy="-5" r="12"/></g>
+      <circle cx="0" cy="0" r="9" fill="#E8A33D"/>
+    </g>
+    <g transform="translate(700,950) scale(0.7)">
+      <g fill="#F3D9E6"><circle cx="0" cy="-16" r="12"/><circle cx="15" cy="-5" r="12"/><circle cx="9" cy="13" r="12"/><circle cx="-9" cy="13" r="12"/><circle cx="-15" cy="-5" r="12"/></g>
+      <circle cx="0" cy="0" r="9" fill="#B0455A"/>
+    </g>
+    <path d="M600 976 v30 M660 1015 v25 M700 970 v26" stroke="#4C7A52" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- ===== ABEJA ===== -->
+  <g id="obj-abeja" data-anim="circle-fly">
+    <ellipse cx="660" cy="645" rx="20" ry="14" fill="#F3C33D"/>
+    <path d="M644 645 h32 M648 638 h24 M648 652 h24" stroke="#2A2210" stroke-width="4"/>
+    <ellipse cx="648" cy="628" rx="12" ry="8" fill="#F4F4EE" opacity="0.8"/>
+    <ellipse cx="670" cy="628" rx="12" ry="8" fill="#F4F4EE" opacity="0.8"/>
+    <circle cx="678" cy="645" r="6" fill="#2A2210"/>
+  </g>
+
+  <!-- ===== COLMENA ===== -->
+  <g id="obj-colmena" data-anim="pulse">
+    <path d="M775 340 Q810 350 805 400 Q800 440 775 445 Q750 440 745 400 Q740 350 775 340 Z" fill="#E8A33D"/>
+    <path d="M750 365 h50 M747 385 h56 M747 405 h56 M752 425 h46" stroke="#B87A22" stroke-width="4" opacity="0.6"/>
+    <circle cx="775" cy="452" r="6" fill="#4A2E12"/>
+    <g fill="#2A2210" opacity="0.85">
+      <ellipse cx="810" cy="410" rx="6" ry="4"/>
+      <ellipse cx="825" cy="395" rx="6" ry="4"/>
+    </g>
+  </g>
+
+  <!-- ===== ZORRO ===== -->
+  <g id="obj-zorro" data-anim="lift-head">
+    <ellipse cx="365" cy="1195" rx="80" ry="42" fill="#D9702E"/>
+    <path d="M290 1200 Q300 1160 340 1170 Q330 1195 320 1210 Z" fill="#D9702E"/>
+    <ellipse cx="440" cy="1160" rx="46" ry="40" fill="#D9702E"/>
+    <path d="M405 1128 l10 -26 l16 20 Z" fill="#D9702E"/>
+    <path d="M462 1122 l16 -22 l6 26 Z" fill="#D9702E"/>
+    <path d="M408 1132 l6 -14 l9 11 Z" fill="#2A1610"/>
+    <path d="M464 1128 l9 -12 l4 14 Z" fill="#2A1610"/>
+    <ellipse cx="452" cy="1172" rx="20" ry="14" fill="#FBF2E2"/>
+    <circle cx="428" cy="1152" r="5" fill="#241208"/>
+    <path d="M462 1168 q10 2 14 -4" stroke="#241208" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="470" cy="1170" r="3.5" fill="#241208"/>
+    <ellipse cx="310" cy="1215" rx="22" ry="10" fill="#FBF2E2"/>
+  </g>
+</g>
+
+<!-- Capa "tinta": duplica la capa de color con el filtro de desaturación y
+     la máscara de revelado. Al principio cubre toda la escena. -->
+<g id="inkLayer" class="ink-filtered" mask="url(#revealMask)">
+  <use href="#colorLayer" x="0" y="0"/>
+</g>
+
+<g id="particleLayer"></g>
+</svg>

@@ -1,0 +1,59 @@
+/* responsive.css — Ajustes para pantallas pequeñas, orientación horizontal
+   y pantallas grandes (tablet / escritorio, útil para probar el juego
+   fuera de un iPhone). */
+
+/* Pantallas muy pequeñas (iPhone SE y similares) */
+@media (max-height: 660px) {
+  .cover-logo { margin-bottom: 22px; }
+  .cover-logo__mark svg { width: 50px; height: 50px; }
+  .cover-logo__title { font-size: 1.9rem; }
+  .tutorial-slide__art { max-width: 190px; margin-bottom: 14px; }
+  .result-card { padding: 22px 20px; }
+}
+
+/* Orientación horizontal */
+@media (orientation: landscape) {
+  .screen--cover { justify-content: center; }
+  .cover-content { padding-bottom: 20px; }
+  .cover-actions { flex-direction: row; flex-wrap: wrap; max-width: 520px; }
+  .cover-actions .btn { width: auto; flex: 1 1 200px; }
+
+  .tutorial-wrap { flex-direction: row; align-items: center; gap: 24px; padding: 16px 12px; }
+  .tutorial-slides { height: 100%; }
+  .tutorial-slide__art { max-width: 180px; margin-bottom: 10px; }
+  .tutorial-actions { flex-direction: column; width: 140px; flex-shrink: 0; gap: 10px; }
+
+  .hud--bottom { padding-bottom: 6px; }
+  .help-btn { width: 40px; height: 40px; }
+
+  .result-actions { flex-direction: row; flex-wrap: wrap; }
+  .result-actions .btn { flex: 1 1 45%; }
+
+  .gallery-grid, .collection-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Pantallas grandes: centra la experiencia en un marco tipo teléfono */
+@media (min-width: 720px) {
+  body {
+    background: var(--moss-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .screen {
+    position: relative;
+    max-width: 430px;
+    max-height: 920px;
+    height: 100vh;
+    margin: 0 auto;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    border-radius: 34px;
+    overflow: hidden;
+  }
+  .overlay { max-width: 430px; margin: 0 auto; }
+  .overlay--full { position: absolute; }
+}
+
+@media (min-width: 720px) and (min-height: 760px) {
+  .screen { border: 10px solid #0c130d; }
+}

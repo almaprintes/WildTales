@@ -1,0 +1,221 @@
+/* level-editor.css — Estilos del editor de niveles. Pensado para usarse
+   en un ordenador o tablet mientras se diseñan los niveles. */
+
+:root {
+  --ed-bg: #1b241d;
+  --ed-panel: #f4f1e6;
+  --ed-ink: #222;
+  --ed-accent: #4c7a52;
+  --ed-accent-dark: #274b3a;
+  --ed-danger: #b0455a;
+  --ed-line: #d8d2bf;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ed-bg); color: #eee; }
+
+.ed-header { padding: 18px 24px 6px; }
+.ed-header h1 { margin: 0 0 6px; font-size: 1.3rem; }
+.ed-header p { margin: 0; color: #bcc4bb; font-size: 0.9rem; max-width: 760px; }
+
+.ed-help {
+  margin: 12px 24px;
+  background: #232f24;
+  border-radius: 10px;
+  padding: 10px 16px;
+  color: #d7ddd2;
+  font-size: 0.88rem;
+}
+.ed-help summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.ed-help ol { margin: 8px 0 6px; padding-left: 20px; line-height: 1.6; }
+
+.ed-main {
+  display: flex;
+  gap: 18px;
+  padding: 0 24px 32px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.ed-canvas-wrap { flex: 1 1 520px; min-width: 320px; }
+.ed-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ed-btn, .ed-toggle, .ed-file-btn {
+  background: var(--ed-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ed-file-btn { position: relative; overflow: hidden; }
+.ed-file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ed-toggle.is-on { background: var(--ed-danger); }
+.ed-btn--danger { background: var(--ed-danger); }
+.ed-btn:hover, .ed-toggle:hover, .ed-file-btn:hover { filter: brightness(1.1); }
+
+.ed-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  max-height: 78vh;
+  background: #10160f;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+.ed-canvas__empty {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #7c887b;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 20px;
+}
+.ed-scene-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ed-hitboxes { position: absolute; inset: 0; }
+
+.hitbox {
+  position: absolute;
+  border: 2px solid rgba(232, 163, 61, 0.9);
+  background: rgba(232, 163, 61, 0.16);
+  cursor: move;
+}
+.hitbox.is-selected {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+  z-index: 5;
+}
+.hitbox__label {
+  position: absolute;
+  top: -22px; left: -2px;
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hitbox__handle {
+  position: absolute;
+  right: -7px; bottom: -7px;
+  width: 14px; height: 14px;
+  background: #fff;
+  border: 2px solid var(--ed-accent-dark);
+  border-radius: 50%;
+  cursor: nwse-resize;
+}
+
+.ed-test-banner {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  padding: 14px 16px;
+  background: rgba(10, 16, 11, 0.78);
+  color: #fff;
+  font-style: italic;
+  text-align: center;
+  z-index: 8;
+}
+
+.ed-panel {
+  flex: 0 0 340px;
+  background: var(--ed-panel);
+  color: var(--ed-ink);
+  border-radius: 12px;
+  padding: 16px 18px 26px;
+  max-height: 86vh;
+  overflow-y: auto;
+}
+.ed-panel h2 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ed-accent-dark);
+  margin: 18px 0 8px;
+}
+.ed-panel h2:first-child { margin-top: 0; }
+.ed-panel h3 { font-size: 0.9rem; margin: 4px 0 10px; }
+.ed-panel label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4a4a3f;
+  margin-bottom: 10px;
+}
+.ed-panel input[type="text"],
+.ed-panel input[type="number"],
+.ed-panel select,
+.ed-panel textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ed-line);
+  font-size: 0.88rem;
+  font-family: inherit;
+  background: #fff;
+}
+.ed-panel input[type="range"] { width: 100%; margin-top: 6px; }
+.ed-row { display: flex; gap: 10px; }
+.ed-row label { flex: 1; }
+
+.ed-object-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 1px solid var(--ed-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ed-object-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--ed-line);
+  background: #fff;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.ed-object-list li:last-child { border-bottom: none; }
+.ed-object-list li.is-selected { background: #eef4ea; font-weight: 700; }
+.ed-object-list li .ed-order-btns { margin-left: auto; display: flex; gap: 4px; }
+.ed-object-list li button {
+  border: none;
+  background: var(--ed-line);
+  border-radius: 4px;
+  width: 22px; height: 22px;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.ed-object-form { background: #fff; border: 1px solid var(--ed-line); border-radius: 8px; padding: 12px 14px; }
+
+.ed-json {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--ed-line);
+  resize: vertical;
+}
+.ed-status { font-size: 0.78rem; color: var(--ed-accent-dark); min-height: 1.2em; }
+
+@media (max-width: 900px) {
+  .ed-panel { flex: 1 1 100%; max-height: none; }
+}
